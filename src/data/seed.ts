@@ -1,0 +1,365 @@
+import type {
+  User, Property, Lease, Bill, TenantRating,
+  ChatMessage, Inspection, RepairRequest, Notification
+} from '../types';
+
+// ── Users ──────────────────────────────────────────────────────────────────
+export const initialUsers: User[] = [
+  {
+    id: 'owner-1',
+    name: 'Carlos Proprietário',
+    email: 'carlos@locare.com',
+    password: '123456',
+    cpfCnpj: '123.456.789-00',
+    phone: '(11) 99999-0001',
+    role: 'owner',
+    tenantId: 'tenant-carlos',
+    createdAt: '2024-01-01T00:00:00Z',
+  },
+  {
+    id: 'admin-1',
+    name: 'Ana Administradora',
+    email: 'ana@locare.com',
+    password: '123456',
+    cpfCnpj: '987.654.321-00',
+    phone: '(11) 99999-0002',
+    role: 'admin',
+    tenantId: 'tenant-carlos',
+    createdAt: '2024-01-15T00:00:00Z',
+  },
+  {
+    id: 'tenant-1',
+    name: 'João Inquilino',
+    email: 'joao@locare.com',
+    password: '123456',
+    cpfCnpj: '111.222.333-44',
+    phone: '(11) 99999-0003',
+    role: 'tenant',
+    tenantId: 'tenant-carlos',
+    createdAt: '2024-02-01T00:00:00Z',
+  },
+  {
+    id: 'owner-2',
+    name: 'Maria Proprietária',
+    email: 'maria@locare.com',
+    password: '123456',
+    cpfCnpj: '555.666.777-88',
+    phone: '(11) 99999-0004',
+    role: 'owner',
+    tenantId: 'tenant-maria',
+    createdAt: '2024-01-10T00:00:00Z',
+  },
+  {
+    id: 'tenant-2',
+    name: 'Pedro Inquilino',
+    email: 'pedro@locare.com',
+    password: '123456',
+    cpfCnpj: '444.555.666-77',
+    phone: '(11) 99999-0005',
+    role: 'tenant',
+    tenantId: 'tenant-maria',
+    createdAt: '2024-03-01T00:00:00Z',
+  },
+];
+
+// ── Properties ─────────────────────────────────────────────────────────────
+export const initialProperties: Property[] = [
+  {
+    id: 'prop-1',
+    tenantId: 'tenant-carlos',
+    ownerId: 'owner-1',
+    name: 'Apto 401 - Centro',
+    address: 'Rua das Flores, 401',
+    city: 'São Paulo',
+    state: 'SP',
+    zipCode: '01310-100',
+    type: 'apartment',
+    bedrooms: 2,
+    bathrooms: 1,
+    area: 65,
+    rentValue: 2500,
+    status: 'rented',
+    description: 'Apartamento 2 quartos no centro',
+    createdAt: '2024-01-01T00:00:00Z',
+  },
+  {
+    id: 'prop-2',
+    tenantId: 'tenant-carlos',
+    ownerId: 'owner-1',
+    name: 'Casa Jardins',
+    address: 'Alameda Santos, 200',
+    city: 'São Paulo',
+    state: 'SP',
+    zipCode: '01419-000',
+    type: 'house',
+    bedrooms: 3,
+    bathrooms: 2,
+    area: 120,
+    rentValue: 4500,
+    status: 'available',
+    description: 'Casa com jardim e garagem',
+    createdAt: '2024-01-01T00:00:00Z',
+  },
+  {
+    id: 'prop-3',
+    tenantId: 'tenant-maria',
+    ownerId: 'owner-2',
+    name: 'Apto 202 - Pinheiros',
+    address: 'Rua Pinheiros, 202',
+    city: 'São Paulo',
+    state: 'SP',
+    zipCode: '05422-010',
+    type: 'apartment',
+    bedrooms: 1,
+    bathrooms: 1,
+    area: 45,
+    rentValue: 1800,
+    status: 'rented',
+    description: 'Studio moderno em Pinheiros',
+    createdAt: '2024-01-10T00:00:00Z',
+  },
+];
+
+// ── Leases ─────────────────────────────────────────────────────────────────
+export const initialLeases: Lease[] = [
+  {
+    id: 'lease-1',
+    tenantId: 'tenant-carlos',
+    propertyId: 'prop-1',
+    tenantUserId: 'tenant-1',
+    adminId: 'admin-1',
+    startDate: '2024-03-01',
+    endDate: '2025-03-01',
+    rentValue: 2500,
+    depositValue: 5000,
+    status: 'active',
+    createdAt: '2024-02-20T00:00:00Z',
+  },
+  {
+    id: 'lease-2',
+    tenantId: 'tenant-maria',
+    propertyId: 'prop-3',
+    tenantUserId: 'tenant-2',
+    adminId: 'owner-2',
+    startDate: '2024-04-01',
+    endDate: '2025-04-01',
+    rentValue: 1800,
+    depositValue: 3600,
+    status: 'active',
+    createdAt: '2024-03-20T00:00:00Z',
+  },
+];
+
+// ── Bills ──────────────────────────────────────────────────────────────────
+export const initialBills: Bill[] = [
+  {
+    id: 'bill-1', tenantId: 'tenant-carlos', leaseId: 'lease-1', propertyId: 'prop-1',
+    type: 'water', description: 'Conta de Água', amount: 85.40, dueDate: '2025-09-10',
+    paidDate: '2025-09-08', status: 'paid', month: '2025-09', createdAt: '2025-09-01T00:00:00Z',
+  },
+  {
+    id: 'bill-2', tenantId: 'tenant-carlos', leaseId: 'lease-1', propertyId: 'prop-1',
+    type: 'electricity', description: 'Conta de Luz', amount: 165.20, dueDate: '2025-09-15',
+    status: 'pending', month: '2025-09', createdAt: '2025-09-01T00:00:00Z',
+  },
+  {
+    id: 'bill-3', tenantId: 'tenant-carlos', leaseId: 'lease-1', propertyId: 'prop-1',
+    type: 'condo', description: 'Condomínio', amount: 480.00, dueDate: '2025-09-05',
+    paidDate: '2025-09-04', status: 'paid', month: '2025-09', createdAt: '2025-09-01T00:00:00Z',
+  },
+  {
+    id: 'bill-4', tenantId: 'tenant-carlos', leaseId: 'lease-1', propertyId: 'prop-1',
+    type: 'iptu', description: 'IPTU (parcela 9/10)', amount: 230.00, dueDate: '2025-08-31',
+    status: 'overdue', month: '2025-09', createdAt: '2025-09-01T00:00:00Z',
+  },
+  {
+    id: 'bill-5', tenantId: 'tenant-carlos', leaseId: 'lease-1', propertyId: 'prop-1',
+    type: 'water', description: 'Conta de Água', amount: 78.60, dueDate: '2025-08-10',
+    paidDate: '2025-08-09', status: 'paid', month: '2025-08', createdAt: '2025-08-01T00:00:00Z',
+  },
+  {
+    id: 'bill-6', tenantId: 'tenant-carlos', leaseId: 'lease-1', propertyId: 'prop-1',
+    type: 'electricity', description: 'Conta de Luz', amount: 142.80, dueDate: '2025-08-15',
+    paidDate: '2025-08-14', status: 'paid', month: '2025-08', createdAt: '2025-08-01T00:00:00Z',
+  },
+  {
+    id: 'bill-7', tenantId: 'tenant-maria', leaseId: 'lease-2', propertyId: 'prop-3',
+    type: 'water', description: 'Conta de Água', amount: 62.30, dueDate: '2025-09-10',
+    status: 'pending', month: '2025-09', createdAt: '2025-09-01T00:00:00Z',
+  },
+  {
+    id: 'bill-8', tenantId: 'tenant-maria', leaseId: 'lease-2', propertyId: 'prop-3',
+    type: 'electricity', description: 'Conta de Luz', amount: 98.50, dueDate: '2025-09-15',
+    paidDate: '2025-09-12', status: 'paid', month: '2025-09', createdAt: '2025-09-01T00:00:00Z',
+  },
+];
+
+// ── Ratings ────────────────────────────────────────────────────────────────
+export const initialRatings: TenantRating[] = [
+  {
+    id: 'rating-1',
+    tenantUserId: 'tenant-1',
+    ratedBy: 'admin-1',
+    ratedByName: 'Ana Administradora',
+    propertyId: 'prop-1',
+    propertyName: 'Apto 401 - Centro',
+    rating: 4,
+    reason: 'Bom pagador',
+    comment: 'Inquilino pontual, sempre paga em dia. Pequenos atrasos ocasionais mas comunica previamente.',
+    isPublic: true,
+    createdAt: '2024-08-01T00:00:00Z',
+  },
+  {
+    id: 'rating-2',
+    tenantUserId: 'tenant-2',
+    ratedBy: 'owner-2',
+    ratedByName: 'Maria Proprietária',
+    propertyId: 'prop-3',
+    propertyName: 'Apto 202 - Pinheiros',
+    rating: 2,
+    reason: 'Inadimplência',
+    comment: 'Atrasou 3 meses de aluguel consecutivos. Precisou de cobrança recorrente.',
+    isPublic: true,
+    createdAt: '2024-07-15T00:00:00Z',
+  },
+  {
+    id: 'rating-3',
+    tenantUserId: 'tenant-1',
+    ratedBy: 'owner-2',
+    ratedByName: 'Maria Proprietária',
+    propertyId: 'prop-2',
+    propertyName: 'Casa Jardins',
+    rating: 5,
+    reason: 'Excelente inquilino',
+    comment: 'Cuidou muito bem do imóvel, comunicativo e responsável. Recomendo!',
+    isPublic: true,
+    createdAt: '2023-12-01T00:00:00Z',
+  },
+];
+
+// ── Chat Messages ──────────────────────────────────────────────────────────
+export const initialMessages: ChatMessage[] = [
+  {
+    id: 'msg-1', tenantId: 'tenant-carlos', leaseId: 'lease-1',
+    senderId: 'admin-1', senderName: 'Ana Administradora', senderRole: 'admin',
+    content: 'Olá João! Lembrete: a conta de luz vence dia 15. Por favor envie o comprovante assim que pagar.',
+    createdAt: '2025-09-10T09:00:00Z', readBy: ['admin-1', 'tenant-1'],
+  },
+  {
+    id: 'msg-2', tenantId: 'tenant-carlos', leaseId: 'lease-1',
+    senderId: 'tenant-1', senderName: 'João Inquilino', senderRole: 'tenant',
+    content: 'Bom dia Ana! Entendido, vou pagar até sexta e já envio o comprovante.',
+    createdAt: '2025-09-10T09:15:00Z', readBy: ['tenant-1'],
+  },
+  {
+    id: 'msg-3', tenantId: 'tenant-carlos', leaseId: 'lease-1',
+    senderId: 'admin-1', senderName: 'Ana Administradora', senderRole: 'admin',
+    content: 'Perfeito! Qualquer dúvida estou aqui.',
+    createdAt: '2025-09-10T09:20:00Z', readBy: ['admin-1'],
+  },
+];
+
+// ── Inspections ────────────────────────────────────────────────────────────
+export const initialInspections: Inspection[] = [
+  {
+    id: 'insp-1',
+    tenantId: 'tenant-carlos',
+    leaseId: 'lease-1',
+    propertyId: 'prop-1',
+    type: 'entry',
+    date: '2024-03-01',
+    conductedBy: 'admin-1',
+    conductedByName: 'Ana Administradora',
+    generalCondition: 'good',
+    notes: 'Imóvel em bom estado geral. Pintura nova, piso em ótimas condições.',
+    damages: 'Pequeno risco no rodapé da sala.',
+    photos: [
+      { id: 'ph-1', url: '', description: 'Sala de estar', room: 'Sala' },
+      { id: 'ph-2', url: '', description: 'Quarto 1', room: 'Quarto 1' },
+      { id: 'ph-3', url: '', description: 'Cozinha', room: 'Cozinha' },
+    ],
+    status: 'completed',
+    createdAt: '2024-03-01T10:00:00Z',
+  },
+];
+
+// ── Repair Requests ────────────────────────────────────────────────────────
+export const initialRepairs: RepairRequest[] = [
+  {
+    id: 'repair-1',
+    tenantId: 'tenant-carlos',
+    leaseId: 'lease-1',
+    propertyId: 'prop-1',
+    requestedBy: 'tenant-1',
+    requestedByName: 'João Inquilino',
+    title: 'Torneira da cozinha pingando',
+    description: 'A torneira da cozinha está com vazamento constante, pingando mesmo quando fechada.',
+    priority: 'medium',
+    status: 'in_progress',
+    category: 'Hidráulica',
+    photos: [],
+    createdAt: '2025-09-08T14:00:00Z',
+    updatedAt: '2025-09-09T10:00:00Z',
+  },
+  {
+    id: 'repair-2',
+    tenantId: 'tenant-carlos',
+    leaseId: 'lease-1',
+    propertyId: 'prop-1',
+    requestedBy: 'tenant-1',
+    requestedByName: 'João Inquilino',
+    title: 'Lâmpada do corredor queimada',
+    description: 'A lâmpada do corredor principal está queimada há 3 dias.',
+    priority: 'low',
+    status: 'completed',
+    category: 'Elétrica',
+    photos: [],
+    completionNotes: 'Lâmpada substituída. Problema resolvido.',
+    createdAt: '2025-08-20T11:00:00Z',
+    updatedAt: '2025-08-22T16:00:00Z',
+  },
+  {
+    id: 'repair-3',
+    tenantId: 'tenant-maria',
+    leaseId: 'lease-2',
+    propertyId: 'prop-3',
+    requestedBy: 'tenant-2',
+    requestedByName: 'Pedro Inquilino',
+    title: 'Ar condicionado com defeito',
+    description: 'O ar condicionado do quarto parou de funcionar. Faz barulho mas não resfria.',
+    priority: 'high',
+    status: 'open',
+    category: 'Climatização',
+    photos: [],
+    createdAt: '2025-09-11T08:00:00Z',
+    updatedAt: '2025-09-11T08:00:00Z',
+  },
+];
+
+// ── Notifications ──────────────────────────────────────────────────────────
+export const initialNotifications: Notification[] = [
+  {
+    id: 'notif-1', userId: 'tenant-1',
+    title: 'Conta de Luz vence em breve',
+    message: 'A conta de luz vence em 5 dias. Valor: R$ 165,20',
+    type: 'warning', read: false, createdAt: '2025-09-10T08:00:00Z',
+  },
+  {
+    id: 'notif-2', userId: 'admin-1',
+    title: 'Nova solicitação de reparo',
+    message: 'João solicitou reparo: Torneira da cozinha pingando',
+    type: 'info', read: false, createdAt: '2025-09-08T14:00:00Z',
+  },
+  {
+    id: 'notif-3', userId: 'owner-1',
+    title: 'IPTU em atraso',
+    message: 'O IPTU do Apto 401 está em atraso. Verifique.',
+    type: 'error', read: false, createdAt: '2025-09-01T08:00:00Z',
+  },
+  {
+    id: 'notif-4', userId: 'tenant-1',
+    title: 'Pagamento confirmado',
+    message: 'Água de Setembro confirmada como paga. Obrigado!',
+    type: 'success', read: true, createdAt: '2025-09-08T10:00:00Z',
+  },
+];
